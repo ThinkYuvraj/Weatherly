@@ -1,7 +1,14 @@
 import numpy as np
 import torch
-from ..database.data_preprocessing import load_data, preprocess_data, create_sequences, split_data
-from ..services.model import build_hybrid_model, compile_model, train_model
+import joblib
+import sys
+import os
+
+# Add project root to path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from project.database.data_preprocessing import load_data_excel, preprocess_data, create_sequences, split_data
+from project.services.model import build_hybrid_model, compile_model, train_model
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
 def calculate_accuracy(y_true, y_pred, tolerance=0.1):
@@ -12,8 +19,8 @@ def calculate_accuracy(y_true, y_pred, tolerance=0.1):
     return accuracy
 
 def main():
-    # Load and preprocess data
-    df = load_data('database/delhi_weather_data.csv')  # Assume CSV file exists
+    # Load and preprocess data with 1 lakh (100,000) entries
+    df = load_data_excel('project/database/delhi_weather.xlsx', limit=100000)
     data_scaled, scaler = preprocess_data(df)
 
     # Create sequences
@@ -29,8 +36,8 @@ def main():
     model = build_hybrid_model(input_shape, output_dim)
     model, optimizer, criterion = compile_model(model)
 
-    # Train model
-    model, history = train_model(model, X_train, y_train, X_val, y_val)
+    # Train model (using 50 epochs for faster training)
+    model, history = train_model(model, optimizer, criterion, X_train, y_train, X_val, y_val, epochs=50, batch_size=64)
 
     # Evaluate on test set
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -53,9 +60,11 @@ def main():
     print(f"MAE: {mae:.4f}")
     print(f"Accuracy: {accuracy:.2f}%")
 
-    # Save model
+    # Save model and scaler
     torch.save(model.state_dict(), 'weather_model.pth')
+    joblib.dump(scaler, 'scaler.pkl')
     print("Model saved as weather_model.pth")
+    print("Scaler saved as scaler.pkl")
 
     return model, scaler, history, rmse, mae, accuracy
 

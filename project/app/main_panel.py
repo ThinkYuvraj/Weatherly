@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
@@ -50,7 +51,14 @@ def render_daily_tab(forecast_data):
     }).reset_index()
     daily_data.columns = ['date', 'temp_mean', 'temp_min', 'temp_max', 'precip_sum', 'wind_mean', 'condition']
 
-    st.dataframe(daily_data)
+    today = pd.Timestamp.now().date()
+    def highlight_current(row):
+        if row['date'] == today:
+            return ['background-color: lightblue; color: black'] * len(row)
+        else:
+            return [''] * len(row)
+    styled_df = daily_data.style.apply(highlight_current, axis=1)
+    st.dataframe(styled_df)
 
     # Daily temperature range
     fig = go.Figure()
@@ -72,4 +80,28 @@ def render_trends_tab(forecast_data):
     fig.add_trace(go.Scatter(x=forecast_data['time'], y=forecast_data['pressure'], mode='lines'), row=2, col=2)
 
     fig.update_layout(height=600, title_text="Weather Trends")
+    st.plotly_chart(fig)
+
+def render_weekly_tab(forecast_data):
+    """Render the Weekly tab with weekly aggregates"""
+    st.header("Weekly Forecast")
+
+    # Resample to weekly (week ending Monday)
+    weekly_data = forecast_data.set_index('time').resample('W-MON').agg({
+        'temperature': ['mean', 'min', 'max'],
+        'precipitation': 'sum',
+        'wind_speed': 'mean',
+        'condition': lambda x: x.mode().iloc[0] if not x.mode().empty else 'Unknown'
+    }).reset_index()
+    weekly_data.columns = ['week_ending', 'temp_mean', 'temp_min', 'temp_max', 'precip_sum', 'wind_mean', 'condition']
+    weekly_data['week_ending'] = weekly_data['week_ending'].dt.strftime('%Y-%m-%d')
+
+    st.dataframe(weekly_data)
+
+    # Weekly temperature range chart
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=weekly_data['week_ending'], y=weekly_data['temp_max'], mode='lines+markers', name='Max Temp', line=dict(color='red')))
+    fig.add_trace(go.Scatter(x=weekly_data['week_ending'], y=weekly_data['temp_min'], mode='lines+markers', name='Min Temp', line=dict(color='blue')))
+    fig.add_trace(go.Scatter(x=weekly_data['week_ending'], y=weekly_data['temp_mean'], mode='lines+markers', name='Avg Temp', line=dict(color='orange')))
+    fig.update_layout(title="Weekly Temperature Range", xaxis_title="Week Ending", yaxis_title="Temperature (°C)")
     st.plotly_chart(fig)

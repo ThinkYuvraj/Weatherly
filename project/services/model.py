@@ -26,7 +26,7 @@ class HybridModel(nn.Module):
         out = self.dropout3(out)
         out, _ = self.gru2(out)
         out = self.dropout4(out)
-        out = out[:, -1, :]  # Take the last time step
+        out = out[:, -1, :]  # Take the last time step 
         out = self.fc(out)
         return out
 
@@ -46,7 +46,7 @@ def compile_model(model):
     criterion = nn.MSELoss()
     return model, optimizer, criterion
 
-def train_model(model, X_train, y_train, X_val, y_val, epochs=200, batch_size=32, patience=10):
+def train_model(model, optimizer, criterion, X_train, y_train, X_val, y_val, epochs=200, batch_size=32, patience=10):
     """
     Train the model with early stopping.
     """
@@ -61,9 +61,6 @@ def train_model(model, X_train, y_train, X_val, y_val, epochs=200, batch_size=32
 
     train_dataset = TensorDataset(X_train, y_train)
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
-
-    optimizer = optim.Adam(model.parameters(), lr=0.001)
-    criterion = nn.MSELoss()
 
     best_val_loss = float('inf')
     patience_counter = 0
@@ -82,7 +79,10 @@ def train_model(model, X_train, y_train, X_val, y_val, epochs=200, batch_size=32
             optimizer.step()
             train_loss += loss.item() * X_batch.size(0)
 
-        train_loss /= len(train_loader.dataset)
+        if len(X_train) > 0:
+            train_loss /= len(X_train)
+        else:
+            train_loss = 0.0
         history['train_loss'].append(train_loss)
 
         # Validation
@@ -97,7 +97,7 @@ def train_model(model, X_train, y_train, X_val, y_val, epochs=200, batch_size=32
         # Early stopping
         if val_loss < best_val_loss:
             best_val_loss = val_loss
-            patience_counter = 0
+            patience_counter = 0  
             best_model_state = model.state_dict()
         else:
             patience_counter += 1

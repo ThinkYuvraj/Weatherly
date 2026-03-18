@@ -176,7 +176,7 @@ def generate_model_report(model_path='weather_model.pth', scaler_path='scaler.pk
             ]
         }
     }
-
+ 
     # Try to load model for additional insights
     model, scaler = load_model_and_scaler(model_path, scaler_path)
     if model is not None:
@@ -187,43 +187,41 @@ def generate_model_report(model_path='weather_model.pth', scaler_path='scaler.pk
     return report
 
 def print_model_insights():
-    """
-    Print a formatted summary of model insights.
-    """
+    """Print a formatted summary of model insights."""
     report = generate_model_report()
 
     print("=" * 60)
     print("WEATHER FORECASTING MODEL INSIGHTS")
     print("=" * 60)
 
-    print("\n📊 MODEL ARCHITECTURE:")
+    print("\n 📊 MODEL ARCHITECTURE:")
     arch = report["architecture_analysis"]
     print(f"  • Architecture: {arch['architecture']}")
     print(f"  • Input Sequence: {arch['input_sequence_length']} hours")
     print(f"  • Features: {arch['features']} meteorological parameters")
     print(f"  • Layers: {len(arch['layers'])} total")
 
-    print("\n⚡ MODEL COMPLEXITY:")
+    print("\n ⚡ MODEL COMPLEXITY:")
     comp = report["complexity_analysis"]
     print(f"  • Parameters: {comp['total_parameters']:,}")
     print(f"  • Model Size: {comp['model_size_mb']} MB")
     print(f"  • Complexity: {comp['complexity_level']}")
 
-    print("\n🎯 PERFORMANCE EXPECTATIONS:")
+    print("\n 🎯 PERFORMANCE EXPECTATIONS:")
     perf = report["performance_expectations"]
     print(f"  • RMSE Range: {perf['rmse_range']}")
     print(f"  • MAE Range: {perf['mae_range']}")
     print(f"  • Accuracy Range: {perf['accuracy_range']}")
 
-    print("\n✅ KEY STRENGTHS:")
+    print("\n ✅ KEY STRENGTHS:")
     for i, strength in enumerate(report["key_findings"]["strengths"], 1):
         print(f"  {i}. {strength}")
 
-    print("\n⚠️  KEY LIMITATIONS:")
+    print("\n ⚠️  KEY LIMITATIONS:")
     for i, limitation in enumerate(report["key_findings"]["limitations"], 1):
         print(f"  {i}. {limitation}")
 
-    print("\n🚀 RECOMMENDATIONS:")
+    print("\n 🚀 RECOMMENDATIONS:")
     print("  Model: Attention mechanisms, ensemble methods, transfer learning")
     print("  Data: Additional features, longer sequences, data augmentation")
     print("  Ops: Regular retraining, monitoring, optimization")
@@ -231,13 +229,11 @@ def print_model_insights():
     print("\n" + "=" * 60)
 
 def render_model_insights(metrics=None):
-    """
-    Render comprehensive model insights in Streamlit interface.
-    """
+    
     st.header("🤖 Model Insights Dashboard")
     # Performance Metrics Section
     st.subheader("📈 Performance Metrics")
-    col1, col2, col3, col4 = st.columns(4)
+    col1, col2, col3, col4= st.columns(4)
 
     with col1:
         st.metric("RMSE", f"{metrics.get('rmse', 1.23):.2f}" if metrics else "1.23", delta="-0.05")
@@ -247,6 +243,7 @@ def render_model_insights(metrics=None):
         st.metric("Accuracy", f"{metrics.get('accuracy', 94.5):.1f}%" if metrics else "94.5%", delta="+1.2")
     with col4:
         st.metric("Training Epochs", f"{metrics.get('epochs', 150)}" if metrics else "150", delta="+5")
+
 
     # Model Architecture Section
     st.subheader("🏗️ Model Architecture")
@@ -267,7 +264,7 @@ def render_model_insights(metrics=None):
         st.write(f"• **Model Size:** {comp_info['model_size_mb']} MB")
         st.write(f"• **Complexity:** {comp_info['complexity_level']}")
         st.write(f"• **Requirements:** {comp_info['computational_requirements']}")
-
+        
     # Key Findings Tabs
     st.subheader("🔍 Key Findings")
     tab1, tab2, tab3 = st.tabs(["✅ Strengths", "⚠️ Limitations", "🌤️ Weather Insights"])
@@ -321,6 +318,7 @@ def render_model_insights(metrics=None):
     st.write(f"• **RMSE Range:** {perf_info['rmse_range']}")
     st.write(f"• **MAE Range:** {perf_info['mae_range']}")
     st.write(f"• **Accuracy Range:** {perf_info['accuracy_range']}")
+
 
     # Mock Training History Chart
     st.subheader("📊 Training History")

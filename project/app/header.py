@@ -1,4 +1,5 @@
 import streamlit as st
+# from chatbot_fixed import render_chatbot  # moved to app.py
 
 def render_header():
     st.markdown("""
@@ -7,7 +8,6 @@ def render_header():
         <p style="color: rgba(255,255,255,0.8); font-size: 1.2em;">Advanced Weather Forecasting Dashboard</p>
     </div>
     """, unsafe_allow_html=True)
-
     # Search bar
     st.markdown("""
     <style>
@@ -36,14 +36,20 @@ def render_header():
     </style>
     """, unsafe_allow_html=True)
 
-    # Search input
-    search_query = st.text_input(
-        "Search Query",
-        placeholder="Search for a city...",
-        key="location_search",
-        help="Type to search for weather locations",
-        label_visibility="collapsed"
-    )
+    # Search bar with chatbot icon to the right
+    search_col, icon_col = st.columns([4, 1])
+    with search_col:
+        search_query = st.text_input(
+            "Search Query",
+            placeholder="Search for a city...",
+            key="location_search",
+            help="Type to search for weather locations",
+            label_visibility="collapsed"
+        )
+    with icon_col:
+        if st.button("🤖" if not st.session_state.chat_open else "✕", key="chat_toggle", use_container_width=True):
+            st.session_state.chat_open = not st.session_state.chat_open
+            st.rerun()
 
     # Navigation buttons data
     nav_items = [
@@ -51,14 +57,15 @@ def render_header():
         {"name": "Hourly", "icon": "🕐", "desc": "Hourly Forecast"},
         {"name": "Daily", "icon": "📅", "desc": "Daily Forecast"},
         {"name": "Trends", "icon": "📈", "desc": "Weather Trends"},
+        {"name": "Weekly", "icon": "📋", "desc": "Weekly Forecast"},
         {"name": "Model Insights", "icon": "🤖", "desc": "Model Analysis"}
     ]
-
-
-
     # Get current selection from session state
     if 'selected_tab' not in st.session_state:
         st.session_state.selected_tab = "Overview"
+
+    if 'chat_open' not in st.session_state:
+        st.session_state.chat_open = False
 
     # Create navigation buttons
     cols = st.columns(len(nav_items))
@@ -74,5 +81,10 @@ def render_header():
                 st.rerun()
 
     return st.session_state.selected_tab
+
+if __name__ == "__main__":
+    render_header() 
+
+
 
 

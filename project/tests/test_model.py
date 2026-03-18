@@ -26,7 +26,7 @@ def test_model():
     X_val = np.random.randn(20, 10, 5)
     y_val = np.random.randn(20, 1)
 
-    trained_model, history = train_model(model, X_train, y_train, X_val, y_val, epochs=5, batch_size=16)
+    trained_model, history = train_model(model, optimizer, criterion, X_train, y_train, X_val, y_val, epochs=5, batch_size=16)
     print("✓ Training completed successfully")
     print(f"  Final train loss: {history['train_loss'][-1]:.4f}")
     print(f"  Final val loss: {history['val_loss'][-1]:.4f}")

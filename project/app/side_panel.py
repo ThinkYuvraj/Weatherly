@@ -21,25 +21,13 @@ def render_side_panel():
             <div style="text-align: center; color: #1976d2;">
                 <div style="font-size: 2em; margin-bottom: 10px;">🗺️</div>
                 <div style="font-weight: bold;">Map View</div>
-                <div style="font-size: 0.8em; opacity: 0.7;">Coming Soon</div>
+                <div style="font-size: 0.8em; opacity: 0.7;">Coming Soon!</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
-
-        st.header("Current Weather")
-
-        # Mock current weather data
-        current_temp = 25.3
-        current_humidity = 65
-        current_wind = 12.5
-        current_pressure = 1013.2
-
-        st.metric("Temperature", f"{current_temp}°C")
-        st.metric("Humidity", f"{current_humidity}%")
-        st.metric("Wind Speed", f"{current_wind} km/h")
-        st.metric("Pressure", f"{current_pressure} hPa")
-
-        st.divider()
-
-        st.header("Forecast Summary")
-        st.write("Sunny conditions expected for the next 24 hours with temperatures ranging from 22°C to 28°C.")
+        # Weather Objective and Summary
+        st.subheader("🎯 Model Objective")
+        st.header("Problem Statement (Al Bot Integration)")
+        st.write("Any weather forecasting systems provide numerical predictions and dashboards, but users often struggle to interpret this data and translate it into practical decisions.Farmers, travelers, and general users may not understand complex weather metrics such as humidity, pressure, wind speed, or precipitation probability. Existing weather applications also lack interactive assistance that allows users to ask natural language questions about future weather conditions.") 
+        st.header("Solution Overview")
+        st.write("Therefore, there is a need for an Al-powered conversational assistant integrated with a weather forecasting system that can interpret model predictions and provide intelligent, human-like responses to user queries. This system will allow users to interact with the weather model through natural language and receive personalized insights, alerts, and recommendations based on predicted weather conditions. By bridging the gap between complex weather data and user understanding, this project aims to enhance the usability and impact of weather forecasts for a wide range of users.")
