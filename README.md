@@ -82,4 +82,4 @@ This will test the hybrid LSTM-GRU model building, compilation, forward pass, an
 
 - **Interface**: Python, Streamlit, Pandas, NumPy, Plotly
 - **Models**: Scikit-learn, PyTorch
-- Deployment Phase Started shifting the Raw data to  MongoDB. 
+- Deployment Phase Started shifting the Raw data to  TiDb
