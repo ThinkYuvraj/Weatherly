@@ -27,7 +27,7 @@ A weather forecasting application with a Streamlit interface and organized servi
     │   ├── data_preprocessing.py   # Data processing utilities
     │   ├── delhi_weather_data.csv  # Weather data
     │   └── delhi_weather.xlsx      # Raw weather data
-    └── services/
+    └── servicesv
         ├── model.py        # Machine learning model
         ├── predict.py      # Prediction script
         └── train.py        # Model training script
