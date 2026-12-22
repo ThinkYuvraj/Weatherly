@@ -21,3 +21,14 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Installers / binaries (download separately, never commit)
+*.exe
+*.msi
+miniconda.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
